@@ -1,4 +1,4 @@
-\# Local PDF RAG Chatbot (`llama.cpp` + LangChain + Chroma + Streamlit)
+Local PDF RAG Chatbot (`llama.cpp` + LangChain + Chroma + Streamlit)
 
 
 
@@ -6,19 +6,19 @@ A local Retrieval-Augmented Generation (RAG) chatbot that answers questions grou
 
 
 
-\## Architecture \& Workflow
+Architecture & Workflow
 
 
 
-1\. \*\*Document Ingestion (`rag\_engine.py`):\*\* Loads `.pdf` files from `./data` using `PyPDFLoader`, splits text into 500-character chunks (`chunk\_overlap=50`) with `RecursiveCharacterTextSplitter`, embeds chunks via `SentenceTransformerEmbeddings(model\_name="all-MiniLM-L6-v2")`, and persists the index in `./chroma\_db`. If `./chroma\_db` already exists, it loads the existing vector database directly.
+1. Document Ingestion (`rag_engine.py`): Loads '.pdf` files from `./data` using `PyPDFLoader`, splits text into 500 character chunks (`chunk_overlap=50`) with `RecursiveCharacterTextSplitter`, embeds chunks via `SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")`, and persists the index in `./chroma_db`. If `./chroma_db` already exists, it loads the existing vector database directly.
 
-2\. \*\*Retrieval \& Generation (`app.py`):\*\* Queries the Chroma retriever for relevant document chunks, displays retrieved passages in an expandable \*\*View Sources\*\* section, sends the grounded prompt to `\[http://127.0.0.1:8080/completion](http://127.0.0.1:8080/completion)` with adjustable \*\*Response Length\*\* (`n\_predict`) and \*\*Creativity\*\* (`temperature`), and saves conversation logs to `chat\_history.json`.
+2. Retrieval & Generation (`app.py`): Queries the Chroma retriever for relevant document chunks, displays retrieved passages in an expandable View Sources section, sends the grounded prompt to `\(http://127.0.0.1:8080/completion)` with adjustable Response Length (`n_predict`) and (`temperature`), and saves conversation logs to `chat_history.json`.
 
-3\. \*\*Standalone CLI Client (`simple\_client.py`):\*\* Provides a lightweight terminal chat loop connected to `\[http://127.0.0.1:8080/completion](http://127.0.0.1:8080/completion)` without document retrieval, appending logs to `chat\_history.txt`.
+3. Standalone CLI Client (`simple_client.py`): Provides a lightweight terminal chat loop connected to `\(http://127.0.0.1:8080/completion)` without document retrieval, appending logs to `chat_history.txt`.
 
 
 
-\## Project Structure
+ Project Structure
 
 
 
@@ -40,11 +40,11 @@ A local Retrieval-Augmented Generation (RAG) chatbot that answers questions grou
 
 
 
-\## Setup \& Running Locally
+ Setup \& Running Locally
 
 
 
-\### 1. Install Python Dependencies
+ 1. Install Python Dependencies
 
 ```bash
 
@@ -54,7 +54,7 @@ pip install -r requirements.txt
 
 
 
-\### 2. Start the Local `llama.cpp` Server
+ 2. Start the Local `llama.cpp` Server
 
 Build `llama.cpp` and launch `llama-server` with a `.gguf` instruction model listening on `127.0.0.1:8080`:
 
@@ -66,7 +66,7 @@ build\\bin\\Release\\llama-server.exe -m "path\\to\\model.gguf" --host 127.0.0.1
 
 
 
-\### 3. Add PDFs \& Launch the Streamlit App
+ 3. Add PDFs \& Launch the Streamlit App
 
 Create a `data/` folder in the project root, place at least one `.pdf` file inside it, and run:
 
@@ -78,7 +78,7 @@ streamlit run app.py
 
 
 
-\## Repository Hygiene
+ Repository Hygiene
 
-Large artifacts (`llama.cpp/`, `build/`, `\*.gguf`, `chroma\_db/`) and local conversation logs (`chat\_history.json`, `chat\_history.txt`) are excluded via `.gitignore`.
+Large artifacts (`llama.cpp`, `build`, `.gguf`, `chroma_db`) and local conversation logs (`chat_history.json`, `chat_history.txt`) are excluded via `.gitignore`.
 
