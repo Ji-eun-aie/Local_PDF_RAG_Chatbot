@@ -1,0 +1,23 @@
+# Python & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Local LLM repo, build artifacts & model weights
+llama.cpp/
+build/
+*.gguf
+
+# Vector database & local runtime data
+chroma_db/
+chat_history.json
+chat_history.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
