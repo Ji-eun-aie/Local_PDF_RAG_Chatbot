@@ -5,8 +5,8 @@ A local Retrieval-Augmented Generation (RAG) chatbot that answers questions grou
 ## Architecture & Workflow
 
 1. **Document Ingestion (`rag_engine.py`):** Loads `.pdf` files from `./data` using `PyPDFLoader`, splits text into 500-character chunks (`chunk_overlap=50`) with `RecursiveCharacterTextSplitter`, embeds chunks via `SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")`, and persists the index in `./chroma_db`. If `./chroma_db` already exists, it loads the existing vector database directly.
-2. **Retrieval & Generation (`app.py`):** Queries the Chroma retriever for relevant document chunks, displays retrieved passages in an expandable **View Sources** section, sends the grounded prompt to `[http://127.0.0.1:8080/completion](http://127.0.0.1:8080/completion)` with adjustable **Response Length** (`n_predict`) and **Creativity** (`temperature`), and saves conversation logs to `chat_history.json`.
-3. **Standalone CLI Client (`simple_client.py`):** Provides a lightweight terminal chat loop connected to `[http://127.0.0.1:8080/completion](http://127.0.0.1:8080/completion)` without document retrieval, appending logs to `chat_history.txt`.
+2. **Retrieval & Generation (`app.py`):** Queries the Chroma retriever for relevant document chunks, displays retrieved passages in an expandable **View Sources** section, sends the grounded prompt to `(http://127.0.0.1:8080/completion)` with adjustable **Response Length** (`n_predict`) and **Creativity** (`temperature`), and saves conversation logs to `chat_history.json`.
+3. **Standalone CLI Client (`simple_client.py`):** Provides a lightweight terminal chat loop connected to `(http://127.0.0.1:8080/completion)` without document retrieval, appending logs to `chat_history.txt`.
 
 ## Project Structure
 
